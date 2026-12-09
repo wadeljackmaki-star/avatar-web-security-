@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en-GB" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avatar WebSecurity: managed website security for UK small businesses</title>
+<meta name="description" content="Avatar WebSecurity watches your website around the clock, explains every attack in plain English and blocks nothing without your approval. Based in Greater Manchester.">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="theme-color" content="#062A2B">
+<meta property="og:title" content="Avatar WebSecurity: managed website security for UK small businesses">
+<meta property="og:description" content="Around-the-clock monitoring, a managed firewall and plain-English reports. Nothing is blocked without your approval.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F8F7; --bg-alt:#EBF1EF; --surface:#FFFFFF; --ink:#0B1F1E; --muted:#45605B; --line:#D5E1DD;
+  --brand:#062A2B; --brand-2:#0A3534; --brand-line:#164644; --on-brand:#EAFBF5; --on-brand-muted:#A9CFC5;
+  --mint:#3EE6B0; --mint-ink:#03201E; --teal:#0B7660; --amber:#FFB547; --amber-ink:#8A5200; --amber-bg:#FFF1DA;
+  --r:12px; --r-sm:8px; --wrap:1200px; --gut:40px; --padt:120px; --padb:96px;
+  --font:'Geist', ui-sans-serif, system-ui, sans-serif; --mono:'Geist Mono', ui-monospace, monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:light; accent-color:var(--teal);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scrollbar-color:var(--line) var(--bg)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--mint);color:var(--mint-ink)}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-0.035em;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,76px);line-height:1.02;letter-spacing:-0.04em}
+h2{font-size:clamp(32px,3.6vw,52px);line-height:1.06}
+h3{font-size:20px;line-height:1.25;letter-spacing:-0.02em}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+.dark :focus-visible{outline-color:var(--mint)}
+.skip{position:absolute;left:16px;top:-60px;z-index:50;background:var(--mint);color:var(--mint-ink);padding:12px 16px;border-radius:var(--r-sm);font-weight:500;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{width:100%;max-width:calc(var(--wrap) + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}
+.lede{font-size:19px;color:var(--muted);max-width:60ch}
+.dark{background:var(--brand);color:var(--on-brand)}
+.dark .lede,.dark .muted{color:var(--on-brand-muted)}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:0}
+
+/* buttons: one pair */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:var(--r-sm);font:500 16px/1 var(--font);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s var(--ease),background-color .2s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.btn--primary{background:var(--mint);color:var(--mint-ink);border-color:#2BCB98}
+.btn--primary:hover{transform:translateY(-1px);box-shadow:0 6px 18px -8px rgba(11,118,96,.55)}
+.btn--primary:active{transform:translateY(0) scale(.98)}
+.btn--ghost{background:transparent;color:inherit;border-color:var(--line)}
+.dark .btn--ghost{border-color:var(--brand-line)}
+.btn--ghost:hover{border-color:var(--teal)}
+.dark .btn--ghost:hover{border-color:var(--mint)}
+.btn svg{transition:transform .2s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.link{color:var(--teal);font-weight:500;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s var(--ease);padding-bottom:2px}
+.link:hover{background-size:100% 1px}
+
+/* header */
+.nav{position:fixed;inset:0 0 auto 0;z-index:40;height:72px;display:flex;align-items:center;background:rgba(6,42,43,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(255,255,255,.06);color:var(--on-brand);transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.nav.is-light{background:rgba(245,248,247,.86);color:var(--ink);border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-0.01em;min-height:44px}
+.brand b{color:var(--mint);font-weight:600}
+.nav.is-light .brand b{color:var(--teal)}
+.nav-links{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0;font-size:15px}
+.nav-links a{text-decoration:none;opacity:.82;transition:opacity .2s}
+.nav-links a:hover{opacity:1}
+.nav-links a.btn{opacity:1;color:var(--mint-ink)!important}
+.menu-btn{display:none;min-height:44px;min-width:44px;background:none;border:1px solid currentColor;border-color:rgba(127,160,152,.5);border-radius:var(--r-sm);color:inherit;cursor:pointer}
+
+/* sections: one per screen */
+main>section,.closing{min-height:100svh;padding:var(--padt) 0 var(--padb);display:flex;flex-direction:column;justify-content:flex-start}
+.section-alt{background:var(--bg-alt)}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:56px}
+.head .lede{font-size:18px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-top:168px!important}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 70% at 85% 40%,rgba(62,230,176,.13),transparent 70%),
+  linear-gradient(rgba(234,251,245,.04) 1px,transparent 1px) 0 0/64px 64px,
+  linear-gradient(90deg,rgba(234,251,245,.04) 1px,transparent 1px) 0 0/64px 64px;
+  mask-image:linear-gradient(to bottom,#000 55%,transparent);-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
+.hero [data-enter]{display:contents}
+.hero h1{max-width:13ch}
+.hero .lede{margin-top:24px;font-size:20px;max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:40px 0 0;padding:0;list-style:none;font-size:14px;color:var(--on-brand-muted)}
+.facts li{display:flex;align-items:center;gap:8px}
+.facts li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint)}
+@media (prefers-reduced-motion:no-preference){
+  [data-enter]>*{animation:enter .9s var(--ease) both}
+  [data-enter]>*:nth-child(2){animation-delay:.12s}
+}
+@keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* incident card (hero) */
+.incident{background:var(--brand-2);border:1px solid var(--brand-line);border-radius:16px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6);overflow:hidden}
+.incident-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--brand-line);font-size:13px;color:var(--on-brand-muted)}
+.incident-top strong{color:var(--on-brand);font-weight:500;display:flex;align-items:center;gap:8px}
+.live{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(62,230,176,.6)}
+@media (prefers-reduced-motion:no-preference){.live{animation:live 2.6s var(--ease) 3}}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(62,230,176,.55)}80%,100%{box-shadow:0 0 0 10px rgba(62,230,176,0)}}
+.incident-body{padding:22px 18px 18px;display:flex;flex-direction:column;gap:14px}
+.sev{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:6px;font-size:12px;font-weight:600;background:var(--amber);color:#2A1800}
+.sev--med{background:#FFE08A}
+.sev--low{background:#CFE7E0;color:#0B3B33}
+.incident .inc-title{font-size:19px;font-weight:500;letter-spacing:-0.02em;color:var(--on-brand)}
+.incident p{font-size:15px;color:var(--on-brand-muted)}
+.evidence{font-family:var(--mono);font-size:12.5px;color:#C9E5DD;background:rgba(0,0,0,.18);border:1px solid var(--brand-line);border-radius:var(--r-sm);padding:10px 12px;overflow-x:auto;white-space:nowrap}
+.rec{border:1px solid var(--brand-line);border-radius:var(--r-sm);padding:12px 14px;font-size:14px;color:var(--on-brand-muted)}
+.rec b{display:block;color:var(--on-brand);font-weight:500;font-size:15px;margin-top:2px}
+.fake-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fake-actions span{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:var(--r-sm);font-size:15px;font-weight:500}
+.fake-actions span:first-child{background:var(--mint);color:var(--mint-ink)}
+.fake-actions span:last-child{border:1px solid var(--brand-line);color:var(--on-brand)}
+
+/* app frame */
+.app{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 70px -40px rgba(6,42,43,.35);overflow:hidden}
+.app-bar{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.app-bar .url{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:360px;margin:0 auto;background:var(--bg);border-radius:6px;padding:5px 12px;font-family:var(--mono);font-size:12px;text-align:center}
+.app-grid{display:grid;grid-template-columns:320px minmax(0,1fr)}
+.app-list{border-right:1px solid var(--line);padding:10px}
+.app-list-h{display:flex;justify-content:space-between;padding:8px 10px 12px;font-size:13px;color:var(--muted)}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;padding:10px;border-radius:10px;font-size:14px}
+.row+.row{margin-top:2px}
+.row.is-open{background:var(--bg-alt);box-shadow:inset 0 0 0 1px var(--line)}
+.row .t{font-weight:500}
+.row .m{grid-column:2;font-size:12.5px;color:var(--muted)}
+.app-detail{padding:24px 32px;display:flex;flex-direction:column;gap:16px}
+.app-detail h3{font-size:24px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.kv div{background:var(--surface);padding:12px 14px;font-size:13px;color:var(--muted)}
+.kv b{display:block;color:var(--ink);font-weight:500;font-size:15px;margin-top:2px}
+.explain{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.explain .label{font-size:13px;color:var(--teal);font-weight:500;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.expiry{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--line);font-size:13px;color:var(--ink)}
+.chip.on{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.app-actions{display:flex;gap:10px;flex-wrap:wrap}
+.app-actions span{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:var(--r-sm);font-size:15px;font-weight:500}
+.app-actions span:first-child{background:var(--brand);color:var(--on-brand)}
+.app-actions span:last-child{border:1px solid var(--line)}
+.note{margin-top:16px;font-size:13px;color:var(--muted)}
+
+/* services */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 20px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s var(--ease)}
+.card:hover{transform:translateY(-2px);box-shadow:0 18px 40px -28px rgba(6,42,43,.45);border-color:#BFD2CC}
+.card svg{width:100%;height:auto;display:block;border-radius:10px}
+.card h3{margin-bottom:8px}
+.card p{font-size:15px;color:var(--muted)}
+
+/* how it works */
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:8px}
+.track{position:absolute;left:28px;right:28px;top:27px;height:2px;background:var(--brand-line);overflow:hidden}
+.track::after{content:"";position:absolute;top:0;left:-30%;width:30%;height:100%;background:linear-gradient(90deg,transparent,var(--mint),transparent)}
+@media (prefers-reduced-motion:no-preference){.steps.in .track::after{animation:pulse 3.2s var(--ease) 3}.steps:hover .track::after{animation:pulse 3.2s var(--ease) infinite}}
+@keyframes pulse{to{left:100%}}
+.step{position:relative}
+.node{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--brand-2);border:1px solid var(--brand-line);color:var(--mint);margin-bottom:24px}
+.step.you .node{background:var(--mint);color:var(--mint-ink);border-color:var(--mint)}
+.step h3{color:var(--on-brand);margin-bottom:2px}
+.step p{font-size:15px;color:var(--on-brand-muted)}
+.step .who{display:block;font-size:13px;color:var(--mint);margin-bottom:10px;font-weight:500}
+.how-note{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.how-note div{border:1px solid var(--brand-line);border-radius:12px;padding:18px 20px;font-size:15px;color:var(--on-brand-muted)}
+.how-note b{display:block;color:var(--on-brand);font-weight:500;margin-bottom:4px}
+
+/* data */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:center}
+.points{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--line)}
+.points li{padding:18px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;font-size:15px;color:var(--muted)}
+.points b{color:var(--ink);font-weight:500}
+.diagram{background:var(--brand);border-radius:16px;padding:20px}
+.diagram svg{width:100%;height:auto;display:block}
+.flow{stroke-dasharray:4 10}
+@media (prefers-reduced-motion:no-preference){.diagram.in .flow{animation:flow 1.4s linear 3}.diagram:hover .flow{animation:flow 1.4s linear infinite}}
+@keyframes flow{to{stroke-dashoffset:-28}}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.plan.featured{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.plan .for{font-size:14px;color:var(--muted)}
+.plan.featured .for,.plan.featured li{color:var(--on-brand-muted)}
+.plan ul{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--muted)}
+.plan.featured ul{border-color:var(--brand-line)}
+.plan li{display:flex;gap:10px}
+.plan li svg{flex:none;margin-top:4px;color:var(--teal)}
+.plan.featured li svg{color:var(--mint)}
+.plan .price{font-size:15px;margin-top:auto;padding-top:8px}
+.plan .price b{display:block;font-size:22px;font-weight:500;letter-spacing:-0.02em}
+.tag{align-self:flex-start;font-size:12px;font-weight:500;padding:4px 10px;border-radius:99px;background:var(--mint);color:var(--mint-ink)}
+
+/* faq + founder */
+.faq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:64px;align-items:start}
+.founder{margin-top:40px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;gap:18px;align-items:center}
+.mono-mark{flex:none;width:64px;height:64px;border-radius:50%;background:var(--brand);color:var(--mint);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:22px;letter-spacing:-0.02em}
+.founder p{font-size:15px;color:var(--muted)}
+.founder b{display:block;color:var(--ink);font-weight:500;font-size:16px}
+.founder .li{display:flex;width:fit-content;max-width:100%;align-items:center;min-height:44px;margin-top:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:12px 0;font-size:17px;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary svg{flex:none;transition:transform .25s var(--ease);color:var(--teal)}
+details[open] summary svg{transform:rotate(45deg)}
+details p{padding:0 0 20px;color:var(--muted);font-size:16px;max-width:62ch}
+
+/* closing */
+.closing{background:var(--brand);color:var(--on-brand)}
+.closing .lede{color:var(--on-brand-muted)}
+.close-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.close-big{font-size:clamp(40px,5vw,68px);line-height:1.02;letter-spacing:-0.04em;font-weight:500;max-width:12ch}
+.contact-line{margin-top:28px;display:flex;flex-direction:column;gap:6px;font-size:16px;color:var(--on-brand-muted)}
+.contact-line a{color:var(--mint);text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center;align-self:flex-start}
+.contact-line a:hover{text-decoration:underline;text-underline-offset:4px}
+form{background:var(--brand-2);border:1px solid var(--brand-line);border-radius:16px;padding:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.field.full,.consent,form .btn{grid-column:1/-1}
+input,textarea{width:100%;min-width:0;font:400 16px var(--font);color:var(--on-brand);background:var(--brand);border:1px solid var(--brand-line);border-radius:var(--r-sm);padding:12px 14px;min-height:48px;caret-color:var(--mint);transition:border-color .2s}
+textarea{resize:vertical;min-height:96px}
+input::placeholder,textarea::placeholder{color:#7FA59B}
+input:focus-visible,textarea:focus-visible{outline:none;border-color:var(--mint)}
+input:user-invalid,textarea:user-invalid{border-color:#FF9C8A}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;font-weight:400;color:var(--on-brand-muted);cursor:pointer}
+.consent input{width:20px;min-width:20px;height:20px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--mint)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;font-size:14px;color:var(--on-brand-muted);border-top:1px solid var(--brand-line);margin-top:96px;padding-top:28px}
+.foot nav{display:flex;flex-wrap:wrap;gap:0 28px}
+.foot a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.foot a:hover{color:var(--on-brand)}
+
+/* tablet */
+@media (max-width:1023px){
+  :root{--gut:48px;--padt:112px}
+  .hero .wrap,.split,.faq-grid,.close-grid{grid-template-columns:minmax(0,1fr)}
+  .head{grid-template-columns:minmax(0,1fr)}
+  .card{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
+  .track{display:none}
+  .plans{grid-template-columns:minmax(0,1fr)}
+  .app-grid{grid-template-columns:minmax(0,1fr)}
+  .app-list{border-right:0;border-bottom:1px solid var(--line)}
+}
+/* phone */
+@media (max-width:639px){
+  :root{--gut:20px;--padt:96px;--padb:56px}
+  body{font-size:16px}
+  .hero{padding-top:128px!important}
+  .nav-links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--brand);padding:8px 20px 20px;border-bottom:1px solid var(--brand-line)}
+  .nav-links.open{display:flex}
+  .nav-links a{display:flex;align-items:center;min-height:48px;color:var(--on-brand)}
+  .nav-links .btn{margin-top:8px}
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center}
+  .cards,.how-note{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .points li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .kv{grid-template-columns:minmax(0,1fr)}
+  form{grid-template-columns:minmax(0,1fr);padding:20px}
+  .hero-actions .btn{width:100%}
+  .app-detail{padding:20px}
+  .founder{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
+</style>
+</head>
+<body>
+<!-- tasteskill plan (by hand: the kit's dealer and checker scripts could not run here)
+kind: software (managed website security with its own detection software) · page type software · site-kind software
+deal: brand colours from the client (deep teal #062A2B, mint #3EE6B0) over a light ground; Geist pairing (first-ranked for software); radius soft; rhythm dark-band; buttons solid; close-type; footer-dark
+screens: hero (incident card) 1 · product app-frame 1 · services 2x2 with UI pictures 1 · how it works, dark, step diagram (moment: a pulse runs the track) 1 · data split with a flow diagram 1 · pricing three 1 · questions + founder 1 · close with the form 1
+-->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+<div class="wrap">
+<a class="brand" href="#top" aria-label="Avatar WebSecurity home">
+<svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17z" fill="#0D3A3A" stroke="#3EE6B0" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.5 28 20 12l6.5 16M16 22.5h8" stroke="#EAFBF5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>avatar<b>.</b>websecurity</span>
+</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+<ul class="nav-links" id="nav-links">
+<li><a href="#product">Console</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#how">How it works</a></li>
+<li><a href="#pricing">Plans</a></li>
+<li><a href="#questions">Questions</a></li>
+<li><a class="btn btn--primary" href="#review">Book a free security review</a></li>
+</ul>
+</div>
+</header>
+
+<main id="main">
+
+<section class="hero dark" id="top">
+<div class="wrap">
+<div data-enter>
+<div>
+<h1>Website security for UK small businesses</h1>
+<p class="lede">We watch your website around the clock, stop attacks as they happen and explain each one in plain English. Nothing is blocked until you say yes.</p>
+<div class="hero-actions">
+<a class="btn btn--primary" href="#review">Book a free security review</a>
+<a class="btn btn--ghost" href="#product">See the console
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<ul class="facts">
+<li>Every block lifts after 1, 24 or 72 hours</li>
+<li>Monthly rolling contracts</li>
+<li>Based in Greater Manchester</li>
+</ul>
+</div>
+<div class="incident" role="img" aria-label="Example of an Avatar alert: a brute-force login attempt, explained, with a recommended 24-hour block waiting for approval">
+<div class="incident-top"><strong><span class="live" aria-hidden="true"></span>Avatar console</strong><span>Example alert</span></div>
+<div class="incident-body">
+<div style="display:flex;align-items:center;gap:10px"><span class="sev">High</span><p class="inc-title">Brute-force login attempt</p></div>
+<p>One address tried 40 passwords on your staff login page in three minutes. This is an automated attempt to break into an account.</p>
+<div class="evidence">203.0.113.10 · POST /login · 40 failed attempts</div>
+<div class="rec">Recommended action<b>Block this address for 24 hours</b></div>
+<div class="fake-actions" aria-hidden="true"><span>Approve block</span><span>Reject</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="product">
+<div class="wrap">
+<div class="head">
+<h2>Every alert explained before anything is blocked</h2>
+<p class="lede">The Avatar console lists what targeted your site, what it means for your business and what we recommend. You approve or reject each block.</p>
+</div>
+<div class="app" role="img" aria-label="The Avatar console: a list of five alerts beside the open brute-force alert, with its explanation, evidence, block length and approve and reject buttons">
+<div class="app-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">console.avatarwebsecurity.co.uk</span><span>Example data</span></div>
+<div class="app-grid">
+<div class="app-list">
+<div class="app-list-h"><span>Today</span><span>5 alerts</span></div>
+<div class="row is-open"><span class="sev">High</span><span class="t">Brute-force login attempt</span><span class="m">/login · 2 min ago · waiting for you</span></div>
+<div class="row"><span class="sev sev--med">Med</span><span class="t">SQL injection probe</span><span class="m">/search · stopped by the firewall</span></div>
+<div class="row"><span class="sev sev--med">Med</span><span class="t">Traffic flood</span><span class="m">Home page · rate limited</span></div>
+<div class="row"><span class="sev sev--low">Low</span><span class="t">Vulnerability scanner</span><span class="m">/wp-admin · logged</span></div>
+<div class="row"><span class="sev sev--low">Low</span><span class="t">Unknown bot</span><span class="m">/sitemap.xml · logged</span></div>
+</div>
+<div class="app-detail">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="sev">High</span><h3>Brute-force login attempt</h3></div>
+<div class="kv"><div>Source<b>203.0.113.10</b></div><div>Target<b>/login</b></div><div>Attempts<b>40 in 3 min</b></div></div>
+<div class="explain">
+<div class="label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 8v4l3 2"/></svg>What this means</div>
+<p class="muted" style="font-size:15px">Someone is guessing passwords for your staff accounts with an automated tool. No attempt has worked. Blocking the address stops the guessing without affecting your customers.</p>
+</div>
+<div class="expiry"><span>Block for</span><span class="chip">1 hour</span><span class="chip on">24 hours</span><span class="chip">72 hours</span></div>
+<div class="app-actions"><span>Approve block</span><span>Reject</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section-alt" id="services">
+<div class="wrap">
+<div class="head">
+<h2>Four services for one monthly fee</h2>
+<p class="lede">We set everything up and run it for you. You don't need a security team of your own.</p>
+</div>
+<div class="cards">
+<article class="card">
+<svg viewBox="0 0 240 150" role="img" aria-label="Traffic graph with a spike of failed logins flagged"><rect width="240" height="150" rx="10" fill="#0A3534"/><g stroke="#164644"><path d="M20 40h200M20 70h200M20 100h200"/></g><path d="M20 112 40 106 60 109 80 101 100 104 120 98 140 52 156 96 176 100 196 95 220 98V128H20z" fill="#3EE6B0" fill-opacity=".12"/><path d="M20 112 40 106 60 109 80 101 100 104 120 98 140 52 156 96 176 100 196 95 220 98" stroke="#3EE6B0" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="140" cy="52" r="10" fill="#FFB547" fill-opacity=".2"/><circle cx="140" cy="52" r="4.5" fill="#FFB547"/><rect x="150" y="22" width="74" height="20" rx="5" fill="#0D3A3A" stroke="#FFB547" stroke-opacity=".6"/><text x="157" y="35" font-family="Geist, sans-serif" font-size="8" font-weight="600" fill="#FFB547">40 failed logins</text><text x="20" y="142" font-family="Geist, sans-serif" font-size="8" fill="#A9CFC5">00:00</text><text x="112" y="142" font-family="Geist, sans-serif" font-size="8" fill="#A9CFC5">12:00</text><text x="200" y="142" font-family="Geist, sans-serif" font-size="8" fill="#A9CFC5">24:00</text></svg>
+<div><h3>24/7 monitoring</h3><p>Avatar reads your server activity every few minutes and spots login attacks, SQL injection, scanners and traffic floods as they happen.</p></div>
+</article>
+<article class="card">
+<svg viewBox="0 0 240 150" role="img" aria-label="Safe requests pass through the firewall to the website while attacks are stopped"><rect width="240" height="150" rx="10" fill="#0A3534"/><g fill="#3EE6B0"><circle cx="26" cy="42" r="5"/><circle cx="26" cy="108" r="5"/></g><g fill="#FFB547"><circle cx="26" cy="75" r="5"/></g><g stroke-width="2" stroke-linecap="round" fill="none"><path d="M34 42h62M34 108h62" stroke="#3EE6B0"/><path d="M34 75h52" stroke="#FFB547" stroke-dasharray="4 4"/><path d="M134 42h40M134 108h40" stroke="#3EE6B0"/><path d="m168 36 7 6-7 6M168 102l7 6-7 6" stroke="#3EE6B0"/></g><rect x="98" y="14" width="34" height="122" rx="4" fill="#0D3A3A" stroke="#3EE6B0" stroke-width="1.6"/><g stroke="#3EE6B0" stroke-opacity=".45"><path d="M98 38h34M98 62h34M98 86h34M98 110h34M115 14v24M106 38v24M124 38v24M115 62v24M106 86v24M124 86v24M115 110v26"/></g><path d="m86 71 6 8m0-8-6 8" stroke="#FFB547" stroke-width="2" stroke-linecap="round"/><rect x="180" y="28" width="46" height="94" rx="6" fill="#0D3A3A" stroke="#1E5754"/><g fill="#1E5754"><rect x="188" y="40" width="30" height="5" rx="2"/><rect x="188" y="51" width="22" height="5" rx="2"/><rect x="188" y="62" width="30" height="20" rx="3"/></g><circle cx="203" cy="104" r="7" fill="#3EE6B0" fill-opacity=".18" stroke="#3EE6B0"/><path d="m199.5 104 2.5 2.5 4.5-5" stroke="#3EE6B0" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><h3>Managed firewall</h3><p>We install, tune and maintain a web application firewall in front of your site, so common attacks stop before they reach it.</p></div>
+</article>
+<article class="card">
+<svg viewBox="0 0 240 150" role="img" aria-label="Weekly report with a chart of attacks blocked each day"><rect width="240" height="150" rx="10" fill="#0A3534"/><rect x="16" y="14" width="208" height="122" rx="8" fill="#0D3A3A" stroke="#1E5754"/><text x="28" y="34" font-family="Geist, sans-serif" font-size="10" font-weight="600" fill="#EAFBF5">Weekly report</text><text x="28" y="58" font-family="Geist, sans-serif" font-size="22" font-weight="600" fill="#3EE6B0">259</text><text x="28" y="70" font-family="Geist, sans-serif" font-size="8" fill="#A9CFC5">attacks blocked</text><g fill="#1E5754"><rect x="28" y="84" width="66" height="5" rx="2"/><rect x="28" y="95" width="54" height="5" rx="2"/><rect x="28" y="106" width="62" height="5" rx="2"/></g><path d="M108 118h112" stroke="#1E5754"/><g fill="#3EE6B0"><rect x="112" y="84" width="9" height="34" rx="2"/><rect x="127" y="66" width="9" height="52" rx="2"/><rect x="142" y="90" width="9" height="28" rx="2"/><rect x="172" y="74" width="9" height="44" rx="2"/><rect x="187" y="96" width="9" height="22" rx="2"/><rect x="202" y="100" width="9" height="18" rx="2"/></g><rect x="157" y="57" width="9" height="61" rx="2" fill="#FFB547"/><g font-family="Geist, sans-serif" font-size="8" fill="#A9CFC5" text-anchor="middle"><text x="116.5" y="130">M</text><text x="131.5" y="130">T</text><text x="146.5" y="130">W</text><text x="161.5" y="130">T</text><text x="176.5" y="130">F</text><text x="191.5" y="130">S</text><text x="206.5" y="130">S</text></g></svg>
+<div><h3>Weekly reports</h3><p>A short summary of what targeted your site, what was blocked and what to improve, written for owners and managers.</p></div>
+</article>
+<article class="card">
+<svg viewBox="0 0 240 150" role="img" aria-label="Security review checklist with one item flagged under a magnifying glass"><rect width="240" height="150" rx="10" fill="#0A3534"/><rect x="16" y="14" width="150" height="122" rx="8" fill="#0D3A3A" stroke="#1E5754"/><g stroke="#3EE6B0" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="34" cy="36" r="6" fill="#3EE6B0" fill-opacity=".18"/><path d="m31 36 2.2 2.2 4-4.4"/><circle cx="34" cy="60" r="6" fill="#3EE6B0" fill-opacity=".18"/><path d="m31 60 2.2 2.2 4-4.4"/><circle cx="34" cy="108" r="6" fill="#3EE6B0" fill-opacity=".18"/><path d="m31 108 2.2 2.2 4-4.4"/></g><circle cx="34" cy="84" r="6" fill="#FFB547" fill-opacity=".2" stroke="#FFB547"/><path d="M34 81v3.2" stroke="#FFB547" stroke-width="1.6" stroke-linecap="round"/><circle cx="34" cy="86.6" r=".9" fill="#FFB547"/><g fill="#1E5754"><rect x="48" y="33" width="88" height="6" rx="3"/><rect x="48" y="57" width="70" height="6" rx="3"/><rect x="48" y="81" width="96" height="6" rx="3"/><rect x="48" y="105" width="60" height="6" rx="3"/></g><circle cx="172" cy="88" r="30" fill="#0A3534" fill-opacity=".6" stroke="#3EE6B0" stroke-width="3"/><path d="m193 109 22 22" stroke="#3EE6B0" stroke-width="7" stroke-linecap="round"/><text x="172" y="86" text-anchor="middle" font-family="Geist, sans-serif" font-size="8" font-weight="600" fill="#FFB547">1 fix</text><text x="172" y="97" text-anchor="middle" font-family="Geist, sans-serif" font-size="8" fill="#A9CFC5">found</text></svg>
+<div><h3>Security reviews</h3><p>A structured check of your website, hosting and access controls, with a list of improvements in order of priority.</p></div>
+</article>
+</div>
+</div>
+</section>
+
+<section class="dark" id="how">
+<div class="wrap">
+<div class="head">
+<h2>Rules detect, AI explains, you decide</h2>
+<p class="lede">Detection uses proven open rules, including the OWASP Core Rule Set and ModSecurity. The AI only explains and recommends.</p>
+</div>
+<div class="steps" id="steps">
+<div class="track" aria-hidden="true"></div>
+<div class="step"><div class="node"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Detect</h3><span class="who">Avatar</span><p>Your firewall and detection rules flag suspicious traffic within seconds.</p></div>
+<div class="step"><div class="node"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Explain</h3><span class="who">Avatar</span><p>A private AI model writes what happened and recommends an action.</p></div>
+<div class="step you"><div class="node"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div><h3>Approve</h3><span class="who">You or us</span><p>A person approves or rejects every block. Nothing happens on its own.</p></div>
+<div class="step"><div class="node"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.6 7 9 4-1.4 7-4.5 7-9V6z"/></svg></div><h3>Protect</h3><span class="who">Avatar</span><p>The block runs for 1, 24 or 72 hours, then lifts by itself.</p></div>
+</div>
+<div class="how-note">
+<div><b>Your own addresses are never blocked</b>Your office and trusted addresses sit on a never-block list.</div>
+<div><b>A full record of every decision</b>Each detection, approval and block is logged and can be exported for insurers or auditors.</div>
+</div>
+</div>
+</section>
+
+<section id="data">
+<div class="wrap">
+<div class="split">
+<div>
+<h2>Your logs stay on servers you trust</h2>
+<p class="lede" style="margin-top:20px">Website logs hold personal data such as IP addresses, so the AI that reads them runs on private infrastructure: ours, or yours.</p>
+<ul class="points">
+<li><b>Private AI</b><span>No third-party AI service sees your traffic.</span></li>
+<li><b>Checked by rules</b><span>Every AI recommendation is checked against strict rules, so an attacker can't talk their way past it.</span></li>
+<li><b>Designed for UK GDPR</b><span>Logs are kept only as long as you need them.</span></li>
+</ul>
+</div>
+<div class="diagram" id="diagram" role="img" aria-label="Diagram: your website's logs go to Avatar on private servers, Avatar sends explained alerts to you, and nothing goes to third-party AI services">
+<svg viewBox="0 0 480 360">
+<g font-family="Geist, sans-serif">
+<rect x="20" y="140" width="128" height="80" rx="12" fill="#0A3534" stroke="#164644"/>
+<text x="84" y="176" text-anchor="middle" font-size="14" font-weight="500" fill="#EAFBF5">Your website</text>
+<text x="84" y="196" text-anchor="middle" font-size="11" fill="#A9CFC5">server logs</text>
+<rect x="176" y="118" width="128" height="124" rx="14" fill="#0D3A3A" stroke="#3EE6B0" stroke-width="1.5"/>
+<path d="M240 140 254 148v16l-14 8-14-8v-16z" fill="none" stroke="#3EE6B0" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="240" y="196" text-anchor="middle" font-size="14" font-weight="500" fill="#EAFBF5">Avatar</text>
+<text x="240" y="214" text-anchor="middle" font-size="11" fill="#A9CFC5">private servers</text>
+<rect x="332" y="140" width="128" height="80" rx="12" fill="#3EE6B0"/>
+<text x="396" y="176" text-anchor="middle" font-size="14" font-weight="500" fill="#03201E">You</text>
+<text x="396" y="196" text-anchor="middle" font-size="11" fill="#0B4A3C">explained alerts</text>
+<path class="flow" d="M148 180h28M304 180h28" stroke="#3EE6B0" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="176" y="292" width="128" height="48" rx="10" fill="none" stroke="#164644" stroke-dasharray="4 4"/>
+<text x="240" y="321" text-anchor="middle" font-size="12" fill="#A9CFC5">Third-party AI</text>
+<path d="M240 242v42" stroke="#164644" stroke-width="2" stroke-dasharray="3 5"/>
+<circle cx="240" cy="264" r="11" fill="#062A2B" stroke="#FFB547" stroke-width="1.5"/>
+<path d="m235.5 259.5 9 9m0-9-9 9" stroke="#FFB547" stroke-width="2" stroke-linecap="round"/>
+<text x="240" y="40" text-anchor="middle" font-size="12" fill="#A9CFC5">Where your data goes</text>
+<path d="M120 58h240" stroke="#164644"/>
+</g>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section-alt" id="pricing">
+<div class="wrap">
+<div class="head">
+<h2>Plans for every size of organisation</h2>
+<p class="lede">Every plan starts with a free security review, so you know what you need before you pay. Monthly rolling contracts, no setup lock-in.</p>
+</div>
+<div class="plans">
+<div class="plan">
+<h3>Essentials</h3>
+<p class="for">For small businesses with one website: shops, couriers, trades and local services.</p>
+<ul>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>24/7 monitoring</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Managed firewall</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Weekly plain-English report</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Email support</li>
+</ul>
+<p class="price"><b>Quoted after your review</b><span class="for">Fixed monthly fee</span></p>
+</div>
+<div class="plan featured">
+<h3>Business</h3>
+<p class="for">For mid-size companies with several websites or applications and a stretched IT team.</p>
+<ul>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Everything in Essentials</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Multiple sites and applications</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Full technical detail for your IT team</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Monthly security review</li>
+</ul>
+<p class="price"><b>Quoted after your review</b><span class="for">Fixed monthly fee</span></p>
+</div>
+<div class="plan">
+<h3>Secure</h3>
+<p class="for">For public sector and defence suppliers that need logs to stay inside their own network.</p>
+<ul>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Everything in Business</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Avatar runs inside your network</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Audit and compliance exports</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>A named security contact</li>
+</ul>
+<p class="price"><b>Quoted after your review</b><span class="for">Fixed monthly fee</span></p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="questions">
+<div class="wrap">
+<div class="faq-grid">
+<div>
+<h2>Questions about the service</h2>
+<p class="lede" style="margin-top:20px">Anything else, email us and you'll hear back from the founder.</p>
+<div class="founder">
+<span class="mono-mark" aria-hidden="true">HM</span>
+<p><b>Husham Maki, founder</b>BSc (Hons) Cyber Security, First-Class Honours. Having run an online business himself, he built Avatar to give small organisations serious protection without the cost of a security department.<a class="link li" href="https://www.linkedin.com/in/husham-maki-26575766" target="_blank" rel="noopener">See Husham's LinkedIn profile<span class="sr-only"> (opens in a new tab)</span></a></p>
+</div>
+</div>
+<div>
+<details open><summary>Do I need technical knowledge?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>No. We set everything up, and every alert and report is written in plain English. If you'd rather not approve blocks yourself, we can do it for you.</p></details>
+<details><summary>Will anything be blocked without asking me?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>No. A person approves every block, either you or us, and each block lifts on its own after 1, 24 or 72 hours.</p></details>
+<details><summary>Could a real customer get blocked by mistake?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Your office and trusted addresses go on a never-block list, and because blocks expire, a mistake fixes itself within hours even if nobody notices.</p></details>
+<details><summary>Where does my data go?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Your logs are read by an AI model on private servers, ours or yours. They are never sent to a third-party AI service.</p></details>
+<details><summary>How long is the contract?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Every plan runs month to month. You can cancel at any time.</p></details>
+<details><summary>What does the free review include?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>We check your website's public-facing security and send you a short report with the most important fixes. There is no obligation to sign up.</p></details>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="closing" id="contact">
+<div class="wrap" style="display:flex;flex-direction:column;flex:1">
+<div class="close-grid" id="review">
+<div>
+<p class="close-big">Find out how exposed your website is</p>
+<p class="lede" style="margin-top:24px">Send us your website address. We review its public-facing security and email you a short report with the most important fixes.</p>
+<div class="contact-line"><span>Or email us directly</span><a href="mailto:wadeljackmaki@gmail.com">wadeljackmaki@gmail.com</a></div>
+</div>
+<form name="security-review" method="post" action="thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="security-review">
+<p hidden><label>Leave this empty <input name="bot-field"></label></p>
+<label class="field">Full name<input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+<label class="field">Organisation<input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+<label class="field">Work email<input type="email" name="email" autocomplete="email" required maxlength="254" spellcheck="false" placeholder="name@company.co.uk"></label>
+<label class="field">Website address<input type="url" name="website" required maxlength="253" pattern="https?://.+" spellcheck="false" placeholder="https://"></label>
+<label class="field full">How can we help? (optional)<textarea name="message" rows="3" maxlength="2000"></textarea></label>
+<label class="consent"><input type="checkbox" name="consent" required>I'm authorised to request a review of this website and agree to Avatar WebSecurity contacting me about it.</label>
+<button class="btn btn--primary" type="submit">Book a free security review</button>
+</form>
+</div>
+<div class="foot">
+<span>© 2026 Avatar WebSecurity · Greater Manchester</span>
+<nav aria-label="Footer"><a href="#services">Services</a><a href="#how">How it works</a><a href="#pricing">Plans</a><a href="#questions">Questions</a><a href="https://www.linkedin.com/in/husham-maki-26575766" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></nav>
+</div>
+</div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var btn=document.querySelector('.menu-btn');
+  var links=document.getElementById('nav-links');
+  btn.addEventListener('click',function(){
+    var open=links.classList.toggle('open');
+    btn.setAttribute('aria-expanded',String(open));
+    btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+  });
+  links.addEventListener('click',function(e){
+    if(e.target.closest('a')){links.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Open menu');}
+  });
+  if(!('IntersectionObserver' in window))return;
+  var darks=[].slice.call(document.querySelectorAll('.dark,.closing'));
+  var setNav=function(){
+    var y=36,onDark=darks.some(function(s){var r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y;});
+    nav.classList.toggle('is-light',!onDark);
+  };
+  document.addEventListener('scroll',setNav,{passive:true});setNav();
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.4});
+  ['steps','diagram'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+})();
+</script>
+</body>
+</html>
